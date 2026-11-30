@@ -8,7 +8,7 @@ Effective: October 31, 2026 · Last updated: November 10, 2026
 
 This policy covers Sapphire Star Codex, its iOS, Android and HarmonyOS apps, and this website. The developer is **eurekaffeine (刘耀晨)**. Privacy questions can be sent to [eurekaffeine.work@gmail.com](mailto:eurekaffeine.work@gmail.com).
 
-The apps are in development and features vary by platform. The practices described here apply to the current apps and website. You do not need an account to use the app.
+Features vary by platform. The practices described here apply to the current apps and website. You do not need an account to use the app.
 
 ## Data kept on your device
 

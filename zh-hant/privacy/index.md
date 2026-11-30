@@ -9,7 +9,7 @@ description: "蒼藍星圖鑑應用程式與網站的隱私權政策，說明本
 
 本政策適用於蒼藍星圖鑑（Sapphire Star Codex）的 iOS、Android 與 HarmonyOS 應用程式，以及本網站。開發者為 **eurekaffeine（刘耀晨）**。如有隱私相關問題，請聯絡 [eurekaffeine.work@gmail.com](mailto:eurekaffeine.work@gmail.com)。
 
-應用程式目前處於開發階段，各平台的功能可能有所不同。以下說明目前應用程式與網站的資料處理方式。使用應用程式無需註冊帳號。
+各平台的功能可能有所不同。以下說明目前應用程式與網站的資料處理方式。使用應用程式無需註冊帳號。
 
 ## 本機資料
 

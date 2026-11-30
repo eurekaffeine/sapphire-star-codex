@@ -22,8 +22,8 @@ The HarmonyOS store link is copied from Pokedex-HarmonyOS's
 `MONSTER_HUNTER_DEX_APP_STORE_URL`. The actual product is package
 `com.eurekaffeine.monsterhunterdex`, not Pocket Gallery. The Android link is the
 owner-confirmed [Google Play listing](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd)
-for `com.eurekaffeine.mhd`, confirmed by the owner on 2026-11-11. The pending Apple badge has no
-href or keyboard action; its accessible label retains its pending status.
+for `com.eurekaffeine.mhd`, confirmed by the owner on 2026-11-11. Apple lists the same bundle as
+[Sapphire Star Codex](https://apps.apple.com/app/id6834761179) (App Store ID `6834761179`).
 Visible status labels are omitted from the homepage at the owner’s request.
 
 The website adapts the owner's `pocket-gallery` VitePress navigation, search, themes and documentation shell. Its MIT notice is included in `public/POCKET-GALLERY-LICENSE.txt`. The current landing scaffold follows Pocket Gallery and the owner's screenshot/branding requirements.

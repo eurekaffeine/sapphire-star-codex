@@ -39,6 +39,7 @@ const server = http.createServer(async (req,res) => {
       const locale = metadata.path.slice(1);
       const pending = localeCopy[key].soon;
       const apple = metadata.badgeLocale;
+      const appleUrl = key === 'zh-hans' ? 'https://apps.apple.com/cn/app/id6834761179' : 'https://apps.apple.com/app/id6834761179';
       const google = apple === 'jp' ? 'ja' : apple;
       for (const width of [320,390,768,1440]) {
         for (const theme of ['light','dark']) {
@@ -52,8 +53,8 @@ const server = http.createServer(async (req,res) => {
           const section=page.locator('#download');
           await section.scrollIntoViewIfNeeded();
           assert.equal(await section.locator('img').count(),3);
-          assert.equal(await section.locator('a').count(),2);
-          for (const [store, url] of [['google', expectedGooglePlay], ['harmony', expected]]) {
+          assert.equal(await section.locator('a').count(),3);
+          for (const [store, url] of [['apple', appleUrl], ['google', expectedGooglePlay], ['harmony', expected]]) {
             const link = section.locator(`[data-store="${store}"] a`);
             assert.equal(await link.getAttribute('href'),url);
             assert.equal(await link.getAttribute('target'),'_blank');
@@ -63,8 +64,7 @@ const server = http.createServer(async (req,res) => {
           assert.equal(await section.locator('.ssc-store-status').count(),0);
           const visibleText = await section.innerText();
           assert(!visibleText.includes(pending));
-          assert.equal(await section.locator('.pending[aria-disabled="true"]').count(),1);
-          assert.equal(await section.locator('.pending a, .pending[tabindex]').count(),0);
+          assert.equal(await section.locator('.pending, [aria-disabled="true"]').count(),0);
           assert.equal(await section.locator('[data-store=harmony] h3').innerText(),'HarmonyOS NEXT');
           assert.equal(await section.locator('[data-store=harmony] img').getAttribute('alt'),'HarmonyOS NEXT');
           assert.equal(await section.locator('.ssc-harmony-badge').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
@@ -82,14 +82,15 @@ const server = http.createServer(async (req,res) => {
             assert(geometry.left>=0 && geometry.right<=width+1);
             assert(Math.abs(geometry.width/geometry.height-geometry.nw/geometry.nh)<.02,'Badge distorted');
           }
-          await section.locator('[data-store=google] a').focus();
+          await section.getByRole('link',{name:`${localeCopy[key].openStore}: App Store`,exact:true}).focus();
+          await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement?.closest('[data-store]')?.getAttribute('data-store')),'google');
           await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement?.closest('[data-store]')?.getAttribute('data-store')),'harmony');
           await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>Boolean(document.activeElement?.closest('.pending'))),false);
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
-          report.states.push({locale:locale||'en/',width,theme,links:[expectedGooglePlay,expected],pending});
+          report.states.push({locale:locale||'en/',width,theme,links:[appleUrl,expectedGooglePlay,expected]});
           const save=(locale===''&&width===1440&&theme==='light')
             ||(locale==='zh-hans/'&&width===390&&theme==='light')
             ||(locale==='zh-hant/'&&width===1440&&theme==='dark')
@@ -99,6 +100,7 @@ const server = http.createServer(async (req,res) => {
       }
       for (const route of ['faq/','others/']) {
         await page.goto(origin+locale+route,{waitUntil:'networkidle'});
+        assert.equal(await page.locator(`.vp-doc a[href="${appleUrl}"]`).count(),1);
         assert.equal(await page.locator(`.vp-doc a[href="${expected}"]`).count(),1);
         assert.equal(await page.locator(`.vp-doc a[href="${expectedGooglePlay}"]`).count(),1);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

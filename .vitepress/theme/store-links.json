@@ -1,5 +1,6 @@
 {
-  "appStore": null,
+  "appStore": "https://apps.apple.com/app/id6834761179",
+  "appStoreChina": "https://apps.apple.com/cn/app/id6834761179",
   "googlePlay": "https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd",
   "appGallery": "https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare"
 }

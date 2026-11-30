@@ -6,7 +6,7 @@ Wilds, Rise con Sunbreak y World con Iceborne. Los datos y las mecánicas se man
 
 ## ¿Dónde puedo descargar la aplicación?
 
-Android está disponible en [Google Play](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd) y HarmonyOS en [AppGallery](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare). La versión para iOS está en preparación. Consulta las [descargas](../#download); la disponibilidad depende de la región y del dispositivo.
+Android está disponible en [Google Play](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd) y HarmonyOS en [AppGallery](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare). La versión para iOS está disponible en el [App Store](https://apps.apple.com/app/id6834761179). Consulta las [descargas](../#download); la disponibilidad depende de la región y del dispositivo.
 
 ## ¿Funciona sin conexión?
 

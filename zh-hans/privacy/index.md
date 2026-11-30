@@ -9,7 +9,7 @@ description: "苍蓝星图鉴应用与网站的隐私政策，说明本地数据
 
 本政策适用于苍蓝星图鉴（Sapphire Star Codex）的 iOS、Android 与鸿蒙版应用，以及本网站。开发者为 **eurekaffeine（刘耀晨）**。如有隐私相关问题，请联系 [eurekaffeine.work@gmail.com](mailto:eurekaffeine.work@gmail.com)。
 
-应用目前处于开发阶段，各平台的功能可能有所不同。以下说明当前应用与网站的数据处理方式。使用应用无需注册账号。
+各平台的功能可能有所不同。以下说明当前应用与网站的数据处理方式。使用应用无需注册账号。
 
 ## 本地数据
 
