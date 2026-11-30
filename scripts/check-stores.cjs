@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const dist = path.resolve('.vitepress/dist');
 const output = path.resolve(process.env.SSC_STORE_AUDIT_OUTPUT || '.codex/audit-evidence/website-china-stores');
 const base = '/';
-const expectedApple = 'https://apps.apple.com/cn/app/id6834761179';
+const expectedApple = 'https://apps.apple.com/cn/app/%E8%8B%8D%E8%93%9D%E6%98%9F%E5%9B%BE%E9%89%B4/id6834761179';
 const expected = 'https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare';
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const report = { states: [], errors: [] };
