@@ -4,7 +4,7 @@
 
 Sapphire Star Codex łączy dane Monster Hunter z wyszukiwaniem zestawów pancerza. Aplikację samodzielnie tworzy i utrzymuje autor [Pocket Gallery](https://eurekaffeine.github.io/pocket-gallery/). Jest bezpłatna, bez reklam i płatnych funkcji.
 
-Android jest dostępny w [Google Play](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd), a HarmonyOS w [AppGallery](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare). Wersja iOS jest przygotowywana. Zobacz [pobieranie](../#download); dostępność zależy od regionu i urządzenia.
+Android jest dostępny w [Google Play](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd), a HarmonyOS w [AppGallery](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare). Wersję na iOS można pobrać z [App Store](https://apps.apple.com/app/id6834761179). Zobacz [pobieranie](../#download); dostępność zależy od regionu i urządzenia.
 
 ## Uwagi i współpraca
 

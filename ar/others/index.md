@@ -4,7 +4,7 @@
 
 يجمع Sapphire Star Codex بين بيانات Monster Hunter والبحث عن تشكيلات الدروع. يطوره ويصونه بشكل مستقل مطوّر [Pocket Gallery](https://eurekaffeine.github.io/pocket-gallery/). التطبيق مجاني بلا إعلانات أو ميزات مدفوعة.
 
-يتوفر إصدار Android على [Google Play](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd) وإصدار HarmonyOS على [AppGallery](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare). إصدار iOS قيد الإعداد للنشر. راجع قسم [التنزيل](../#download)؛ يختلف التوفر حسب المنطقة والجهاز.
+يتوفر إصدار Android على [Google Play](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd) وإصدار HarmonyOS على [AppGallery](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare). يتوفر إصدار iOS على [App Store](https://apps.apple.com/app/id6834761179). راجع قسم [التنزيل](../#download)؛ يختلف التوفر حسب المنطقة والجهاز.
 
 ## الملاحظات والمساهمة
 

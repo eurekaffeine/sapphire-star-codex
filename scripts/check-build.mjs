@@ -21,7 +21,9 @@ if (files.some(file => relative(root, file).split('/').includes('release-notes')
 const stores = JSON.parse(await readFile(resolve('.vitepress/theme/store-links.json'),'utf8'))
 const expectedGallery = 'https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare'
 const expectedGooglePlay = 'https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd'
-if (stores.appGallery!==expectedGallery || stores.appStore!==null || stores.googlePlay!==expectedGooglePlay) errors.push('Unverified store availability or wrong product URL')
+const expectedApple = 'https://apps.apple.com/app/id6834761179'
+const expectedAppleChina = 'https://apps.apple.com/cn/app/id6834761179'
+if (stores.appGallery!==expectedGallery || stores.appStore!==expectedApple || stores.appStoreChina!==expectedAppleChina || stores.googlePlay!==expectedGooglePlay) errors.push('Unverified store availability or wrong product URL')
 const htmlFiles = files.filter(file => file.endsWith('.html'))
 const html = new Map(await Promise.all(htmlFiles.map(async file => [file, await readFile(file, 'utf8')])))
 for (const [file, content] of html) {
@@ -52,6 +54,7 @@ for (const [file, content] of html) {
 }
 for (const metadata of Object.values(localeMetadata)) {
   const locale = metadata.path.slice(1)
+  const apple = locale === 'zh-hans/' ? expectedAppleChina : expectedApple
   for (const page of ['', 'faq/', 'others/', 'privacy/', 'support/']) {
     const content = html.get(resolve(root, locale, page, 'index.html'))
     if (!content) errors.push(`Missing localized page: ${locale}${page}`)
@@ -60,6 +63,7 @@ for (const metadata of Object.values(localeMetadata)) {
   for (const page of ['faq/', 'others/']) {
     const content = html.get(resolve(root, locale, page, 'index.html')) || ''
     if (!content.includes(`href="${expectedGooglePlay}"`)) errors.push(`Missing published Android link: ${locale}${page}`)
+    if (!content.includes(`href="${apple}"`)) errors.push(`Missing published iOS link: ${locale}${page}`)
   }
   const landing = html.get(resolve(root, locale, 'index.html'))
   const support = html.get(resolve(root, locale, 'support/index.html')) || ''
@@ -71,8 +75,8 @@ for (const metadata of Object.values(localeMetadata)) {
   if (!landing?.includes(`href="${base}${locale}support/"`)) errors.push(`Missing localized support navigation: ${locale || 'en/'}`)
   if (landing) {
     const section = landing.match(/<section id="download"[\s\S]*?<\/section>/)?.[0] || ''
-    if ((section.match(/<img\b/g)||[]).length!==3 || (section.match(/<a\b/g)||[]).length!==2
-      || (section.match(/aria-disabled="true"/g)||[]).length!==1
+    if ((section.match(/<img\b/g)||[]).length!==3 || (section.match(/<a\b/g)||[]).length!==3
+      || section.includes('aria-disabled="true"') || !section.includes(`href="${apple}"`)
       || !section.includes(expectedGooglePlay)
       || !section.includes(expectedGallery.replaceAll('&','&amp;')) || !section.includes('rel="noopener noreferrer"')) errors.push(`Incorrect badge/link/state contract: ${locale||'en/'}`)
     if (landing.includes('class="ssc-updates"') || section.includes('ssc-store-status')) errors.push(`Removed development section or store status labels remain: ${locale||'en/'}`)

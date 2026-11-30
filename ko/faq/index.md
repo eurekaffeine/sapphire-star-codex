@@ -6,7 +6,7 @@
 
 ## 어디에서 다운로드하나요?
 
-Android 버전은 [Google Play](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd), HarmonyOS 버전은 [AppGallery](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare)에서 제공됩니다. iOS 버전은 출시 준비 중입니다. [다운로드](../#download)에서 링크를 확인하세요. 이용 가능 여부는 지역과 기기에 따라 다릅니다.
+Android 버전은 [Google Play](https://play.google.com/store/apps/details?id=com.eurekaffeine.mhd), HarmonyOS 버전은 [AppGallery](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare)에서 제공됩니다. iOS 버전은 [App Store](https://apps.apple.com/app/id6834761179)에서 다운로드할 수 있습니다. [다운로드](../#download)에서 링크를 확인하세요. 이용 가능 여부는 지역과 기기에 따라 다릅니다.
 
 ## 오프라인에서도 사용할 수 있나요?
 
