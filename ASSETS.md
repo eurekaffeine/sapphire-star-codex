@@ -36,8 +36,9 @@ Gallery China asset; `public/badges/manifest.json` pins its source and checksum.
 These store marks remain their owners' property. The domestic Android row uses
 text while a genuine listing is pending; no Google Play badge is shipped.
 
-Only HarmonyOS is linked, to the verified Sapphire Star Codex product
-`com.eurekaffeine.monsterhunterdex`. Pocket Gallery store URLs are not reused.
+The Apple badge links to [苍蓝星图鉴](https://apps.apple.com/cn/app/id6834761179)
+in the mainland App Store. The HarmonyOS badge links to the verified AppGallery
+product `com.eurekaffeine.monsterhunterdex`. Pocket Gallery store URLs are not reused.
 
 ## Chinese native screenshots
 

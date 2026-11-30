@@ -52,8 +52,8 @@ The global website remains at <https://eurekaffeine.github.io/sapphire-star-code
 - `.vitepress/config.mts`: root routes, Chinese search/chrome and optional host metadata.
   Chinese characters are tokenized consistently in Node and browsers so help search
   finds words inside unspaced text.
-- `.vitepress/theme/store-links.json`: the verified HarmonyOS listing; iOS and
-  domestic Android remain pending until their real listings are available.
+- `.vitepress/theme/store-links.json`: the mainland App Store and HarmonyOS listings;
+  domestic Android remains pending until its listing is verified.
 - `public/screenshots/zh-Hans/`: all five native Chinese captures, with original
   provenance in `public/screenshots/manifest.json`.
 - `public/support/`: exact China QR JPEGs. Their source commit, Git blobs, dimensions,

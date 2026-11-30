@@ -17,7 +17,8 @@ const errors = []
 if (files.some(file => relative(root, file).split('/').includes('release-notes'))) errors.push('Removed development pages remain in the build')
 const stores = JSON.parse(await readFile(resolve('.vitepress/theme/store-links.json'),'utf8'))
 const expectedGallery = 'https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare'
-if (stores.appGallery!==expectedGallery || stores.appStore!==null || stores.androidChina!==null || 'googlePlay' in stores) errors.push('Unverified store availability or wrong product URL')
+const expectedApple = 'https://apps.apple.com/cn/app/id6834761179'
+if (stores.appGallery!==expectedGallery || stores.appStore!==expectedApple || stores.androidChina!==null || 'googlePlay' in stores) errors.push('Unverified store availability or wrong product URL')
 const htmlFiles = files.filter(file => file.endsWith('.html'))
 const html = new Map(await Promise.all(htmlFiles.map(async file => [file, await readFile(file, 'utf8')])))
 for (const [file, content] of html) {
@@ -51,6 +52,9 @@ for (const locale of ['']) {
     if (!html.has(resolve(root, locale, page, 'index.html'))) errors.push(`Missing localized page: ${locale}${page}`)
   }
   const landing = html.get(resolve(root, locale, 'index.html'))
+  for (const page of ['faq/', 'others/']) {
+    if (!html.get(resolve(root, page, 'index.html'))?.includes(`href="${expectedApple}"`)) errors.push(`Missing published iOS link: ${page}`)
+  }
   const support = html.get(resolve(root, locale, 'support/index.html')) || ''
   for (const file of ['qr_alipay.jpg', 'qr_wechat.jpg']) {
     if (!support.includes(`src="${base}support/${file}"`)
@@ -60,8 +64,8 @@ for (const locale of ['']) {
   if (!landing?.includes(`href="${base}${locale}support/"`)) errors.push(`Missing localized support navigation: ${locale || 'en/'}`)
   if (landing) {
     const section = landing.match(/<section id="download"[\s\S]*?<\/section>/)?.[0] || ''
-    if ((section.match(/<img\b/g) || []).length !== 2 || (section.match(/<a\b/g) || []).length !== 1
-      || (section.match(/aria-disabled="true"/g) || []).length !== 1
+    if ((section.match(/<img\b/g) || []).length !== 2 || (section.match(/<a\b/g) || []).length !== 2
+      || section.includes('aria-disabled="true"') || !section.includes(`href="${expectedApple}"`)
       || !section.includes(expectedGallery.replaceAll('&', '&amp;'))
       || !section.includes('Android 国内版') || !section.includes('尚未上架')
       || !section.includes('rel="noopener noreferrer"')) errors.push('Incorrect China download links or availability')
