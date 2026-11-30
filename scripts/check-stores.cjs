@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const dist = path.resolve('.vitepress/dist');
 const output = path.resolve(process.env.SSC_STORE_AUDIT_OUTPUT || '.codex/audit-evidence/website-china-stores');
 const base = '/';
+const expectedApple = 'https://apps.apple.com/cn/app/id6834761179';
 const expected = 'https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare';
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const report = { states: [], errors: [] };
@@ -46,18 +47,20 @@ const server = http.createServer(async (req,res) => {
           const section=page.locator('#download');
           await section.scrollIntoViewIfNeeded();
           assert.equal(await section.locator('img').count(),2);
-          assert.equal(await section.locator('a').count(),1);
-          assert.equal(await section.locator('a').getAttribute('href'),expected);
-          assert.equal(await section.locator('a').getAttribute('target'),'_blank');
-          assert.equal(await section.locator('a').getAttribute('rel'),'noopener noreferrer');
+          assert.equal(await section.locator('a').count(),2);
+          for (const [store, url] of [['apple', expectedApple], ['harmony', expected]]) {
+            const link = section.locator(`[data-store="${store}"] a`);
+            assert.equal(await link.getAttribute('href'),url);
+            assert.equal(await link.getAttribute('target'),'_blank');
+            assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+          }
           assert.equal(await page.locator('.ssc-updates').count(),0);
           assert.equal(await section.locator('.ssc-store-status').count(),0);
           const visibleText = await section.innerText();
           assert(visibleText.includes('Android 国内版') && visibleText.includes(pending));
           assert(!visibleText.includes('Google Play'));
           assert.equal(await section.locator('[data-store=android] a').count(),0);
-          assert.equal(await section.locator('.pending[aria-disabled="true"]').count(),1);
-          assert.equal(await section.locator('.pending a, .pending[tabindex]').count(),0);
+          assert.equal(await section.locator('[data-store=android] .ssc-store-pending').count(),1);
           const images=section.locator('img');
           const names=['app-store-badge-zh-hans.svg','harmonyos-next-badge.webp'];
           for (let i=0;i<2;i++) {
@@ -76,18 +79,20 @@ const server = http.createServer(async (req,res) => {
           const wordmark=harmony.getByRole('img',{name:'HarmonyOS NEXT',exact:true});
           assert.deepEqual(await wordmark.evaluate(img=>[img.naturalWidth,img.naturalHeight,img.getBoundingClientRect().height]),[464,70,26]);
           assert.equal(await harmony.locator('.ssc-harmony-badge').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
-          await section.locator('a').focus();
+          await section.getByRole('link',{name:'打开商店: App Store',exact:true}).focus();
+          await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>document.activeElement?.closest('[data-store]')?.getAttribute('data-store')),'harmony');
           await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(()=>Boolean(document.activeElement?.closest('.pending'))),false);
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
-          report.states.push({locale:locale||'zh-Hans/',width,theme,link:expected,available,pending});
+          report.states.push({locale:locale||'zh-Hans/',width,theme,links:[expectedApple,expected],available,pending});
           const save = [390,1440].includes(width);
           if (save) await section.screenshot({path:path.join(output,`${locale?locale.slice(0,-1):'zh-hans'}-${width}-${theme}.jpg`),type:'jpeg',quality:78});
         }
       }
       for (const route of ['faq/','others/']) {
         await page.goto(origin+locale+route,{waitUntil:'networkidle'});
+        assert.equal(await page.locator(`.vp-doc a[href="${expectedApple}"]`).count(),1);
         assert.equal(await page.locator(`.vp-doc a[href="${expected}"]`).count(),1);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       }
