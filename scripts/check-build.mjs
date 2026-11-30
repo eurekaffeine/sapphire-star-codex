@@ -17,7 +17,7 @@ const errors = []
 if (files.some(file => relative(root, file).split('/').includes('release-notes'))) errors.push('Removed development pages remain in the build')
 const stores = JSON.parse(await readFile(resolve('.vitepress/theme/store-links.json'),'utf8'))
 const expectedGallery = 'https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare'
-const expectedApple = 'https://apps.apple.com/cn/app/id6834761179'
+const expectedApple = 'https://apps.apple.com/cn/app/%E8%8B%8D%E8%93%9D%E6%98%9F%E5%9B%BE%E9%89%B4/id6834761179'
 if (stores.appGallery!==expectedGallery || stores.appStore!==expectedApple || stores.androidChina!==null || 'googlePlay' in stores) errors.push('Unverified store availability or wrong product URL')
 const htmlFiles = files.filter(file => file.endsWith('.html'))
 const html = new Map(await Promise.all(htmlFiles.map(async file => [file, await readFile(file, 'utf8')])))
