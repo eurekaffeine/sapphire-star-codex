@@ -5,9 +5,9 @@ description: "苍蓝星图鉴应用与网站的隐私政策，说明本地数据
 # 隐私政策
 
 生效日期：2026 年 10 月 31 日<br>
-更新日期：2026 年 11 月 10 日（补充自愿赞助及中国版网站说明）
+更新日期：2026 年 12 月 1 日
 
-本政策适用于苍蓝星图鉴（Sapphire Star Codex）的 iOS、Android 与鸿蒙版应用，以及本网站。开发者为 **eurekaffeine（刘耀晨）**。如有隐私相关问题，请联系 [eurekaffeine.work@gmail.com](mailto:eurekaffeine.work@gmail.com)。
+本政策适用于苍蓝星图鉴（Sapphire Star Codex）的 iOS、Android 与鸿蒙版应用及其中国版网站。开发者为 **刘耀晨**。如有隐私相关问题，请联系 [eurekaffeine.work@gmail.com](mailto:eurekaffeine.work@gmail.com)。
 
 各平台的功能可能有所不同。以下说明当前应用与网站的数据处理方式。使用应用无需注册账号。
 
@@ -34,7 +34,7 @@ description: "苍蓝星图鉴应用与网站的隐私政策，说明本地数据
 
 ## 网站、备份和其他服务
 
-**网站托管。** 本网站未添加访问统计、广告 Cookie 或追踪像素。站内搜索在浏览器中执行，显示与搜索偏好也可能保存在浏览器中。网站托管服务为提供页面，可能处理 IP 地址、浏览器信息等技术请求信息。中国版网站使用阿里云中国大陆云服务器托管，服务器为提供页面与排查故障会记录访问日志，可能包含 IP 地址、请求时间、请求路径与浏览器信息。国际版网站由 GitHub Pages 托管，其处理方式请参阅 [GitHub 隐私声明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。
+**网站托管。** 本网站使用阿里云中国大陆云服务器托管。为提供页面和排查故障，服务器会记录访问日志，其中可能包含 IP 地址、请求时间、请求路径和浏览器信息。本网站未添加访问统计、广告 Cookie 或追踪像素。站内搜索在浏览器中运行，显示与搜索偏好也可能保存在浏览器中。
 
 **自愿赞助。** 如您选择通过支付宝或微信支付支持开发者，付款由相应平台依其条款与隐私政策处理。本网站仅展示静态收款二维码，不嵌入支付 SDK，也不会接收支付凭据。开发者可能查看支付平台向收款方提供的交易信息，例如金额、时间、付款人显示名称与付款备注。这些记录用于核对赞助款项和处理付款问题，并按支付平台的管理规则及适用的记录保留要求保留。
 
@@ -67,6 +67,6 @@ description: "苍蓝星图鉴应用与网站的隐私政策，说明本地数据
 
 ## 联系我们
 
-开发者：**eurekaffeine（刘耀晨）**<br>
+开发者：**刘耀晨**<br>
 应用：**苍蓝星图鉴 / Sapphire Star Codex**<br>
 邮箱：[eurekaffeine.work@gmail.com](mailto:eurekaffeine.work@gmail.com)
