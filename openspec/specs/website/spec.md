@@ -8,8 +8,9 @@ Both editions retain the real native feature screenshots, responsive five-featur
 story, keyboard/touch controls, local help search, light/dark mode, responsive
 navigation, FAQ, About, support and privacy. Do not invent app capability or store
 availability. iOS links to mainland App Store product `6834761179` and HarmonyOS
-links to its verified AppGallery URL. Domestic Android remains pending; do not
-substitute Google Play. Both editions use the same unmodified HarmonyOS
+links to its verified AppGallery URL. Domestic Android links to AppGallery product
+`C120046431` using Pocket Gallery China’s outlined Huawei icon and text badge.
+Both editions use the same unmodified HarmonyOS
 NEXT wordmark and accessible platform name for the verified AppGallery link.
 
 Support is voluntary and grants no paid features or rewards. Payment occurs in

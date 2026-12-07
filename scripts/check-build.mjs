@@ -18,7 +18,8 @@ if (files.some(file => relative(root, file).split('/').includes('release-notes')
 const stores = JSON.parse(await readFile(resolve('.vitepress/theme/store-links.json'),'utf8'))
 const expectedGallery = 'https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare'
 const expectedApple = 'https://apps.apple.com/cn/app/%E8%8B%8D%E8%93%9D%E6%98%9F%E5%9B%BE%E9%89%B4/id6834761179'
-if (stores.appGallery!==expectedGallery || stores.appStore!==expectedApple || stores.androidChina!==null || 'googlePlay' in stores) errors.push('Unverified store availability or wrong product URL')
+const expectedAndroid = 'https://appgallery.huawei.com/app/C120046431'
+if (stores.appGallery!==expectedGallery || stores.appStore!==expectedApple || stores.androidChina!==expectedAndroid || 'googlePlay' in stores) errors.push('Unverified store availability or wrong product URL')
 const htmlFiles = files.filter(file => file.endsWith('.html'))
 const html = new Map(await Promise.all(htmlFiles.map(async file => [file, await readFile(file, 'utf8')])))
 for (const [file, content] of html) {
@@ -53,7 +54,9 @@ for (const locale of ['']) {
   }
   const landing = html.get(resolve(root, locale, 'index.html'))
   for (const page of ['faq/', 'others/']) {
-    if (!html.get(resolve(root, page, 'index.html'))?.includes(`href="${expectedApple}"`)) errors.push(`Missing published iOS link: ${page}`)
+    const content = html.get(resolve(root, page, 'index.html')) || ''
+    if (!content.includes(`href="${expectedApple}"`)) errors.push(`Missing published iOS link: ${page}`)
+    if (!content.includes(`href="${expectedAndroid}"`) || content.includes('尚未上架')) errors.push(`Incorrect Android availability: ${page}`)
   }
   const support = html.get(resolve(root, locale, 'support/index.html')) || ''
   for (const file of ['qr_alipay.jpg', 'qr_wechat.jpg']) {
@@ -64,13 +67,13 @@ for (const locale of ['']) {
   if (!landing?.includes(`href="${base}${locale}support/"`)) errors.push(`Missing localized support navigation: ${locale || 'en/'}`)
   if (landing) {
     const section = landing.match(/<section id="download"[\s\S]*?<\/section>/)?.[0] || ''
-    if ((section.match(/<img\b/g) || []).length !== 2 || (section.match(/<a\b/g) || []).length !== 2
+    if ((section.match(/<img\b/g) || []).length !== 3 || (section.match(/<a\b/g) || []).length !== 3
       || section.includes('aria-disabled="true"') || !section.includes(`href="${expectedApple}"`)
       || !section.includes(expectedGallery.replaceAll('&', '&amp;'))
-      || !section.includes('Android 国内版') || !section.includes('尚未上架')
+      || !section.includes(`href="${expectedAndroid}"`) || section.includes('尚未上架')
       || !section.includes('rel="noopener noreferrer"')) errors.push('Incorrect China download links or availability')
     if (/Google Play|google-play|play\.google/.test(section)) errors.push('Global Android store remains in China downloads')
-    for (const badge of ['app-store-badge-zh-hans.svg', 'harmonyos-next-badge.webp']) {
+    for (const badge of ['app-store-badge-zh-hans.svg', 'appgallery-icon.png', 'harmonyos-next-badge.webp']) {
       if (!section.includes(`${base}badges/${badge}`)) errors.push(`Wrong China badge: ${badge}`)
     }
     const captions = [...landing.matchAll(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/g)]
@@ -80,7 +83,7 @@ for (const locale of ['']) {
   }
 }
 const badgeManifest = JSON.parse(await readFile(resolve(root,'badges/manifest.json'),'utf8'))
-if (badgeManifest.assets.length!==2) errors.push('Incomplete badge asset set')
+if (badgeManifest.assets.length!==3) errors.push('Incomplete badge asset set')
 for (const asset of badgeManifest.assets) {
   const buffer = await readFile(resolve(root,'badges',asset.file))
   if (createHash('sha256').update(buffer).digest('hex')!==asset.sha256) errors.push(`Modified badge artwork: ${asset.file}`)

@@ -73,6 +73,10 @@ const hero = [
                 <span v-if="store.badge === 'harmonyos-next-badge.webp'" class="ssc-harmony-badge">
                   <img :src="withBase(`/badges/${store.badge}`)" :alt="store.name" :style="{ height: `${store.imageHeight}px` }">
                 </span>
+                <span v-else-if="store.badge === 'appgallery-icon.png'" class="ssc-appgallery-badge">
+                  <img :src="withBase(`/badges/${store.badge}`)" alt="" :width="store.imageHeight" :height="store.imageHeight">
+                  华为应用市场
+                </span>
                 <img v-else-if="store.badge" :src="withBase(`/badges/${store.badge}`)" :alt="store.name" :style="{ height: `${store.imageHeight}px` }">
                 <span v-else>{{ store.name }}</span>
               </a>

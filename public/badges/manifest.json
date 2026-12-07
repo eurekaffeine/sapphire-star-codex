@@ -16,6 +16,14 @@
     {
       "file": "app-store-badge-zh-hans.svg",
       "sha256": "65191b2d1182a194e510b27c9985b1367b60ed6ef565f86fc492f585a27bc932"
+    },
+    {
+      "file": "appgallery-icon.png",
+      "sha256": "eadd96bca9c1a8ed1ce33f3262367aa1d5edf3e3bf8e199c1016f16af4b40911",
+      "width": 600,
+      "height": 600,
+      "bytes": 158386,
+      "source": "https://www.pocket-gallery.cn/appgallery-icon.png"
     }
   ]
 }
