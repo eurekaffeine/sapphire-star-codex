@@ -16,6 +16,6 @@ China edition. `gh-pages` contains only built global output.
   remain in the private MonsterHunterDex repo. Do not copy its history or data here.
 - Runtime builds use checked-in optimized assets, not the app monorepo. Asset
   regeneration explicitly accepts `--source-root` for a populated app checkout.
-- CI builds source but does not deploy. Keep Pages on gh-pages. Publish only built
-  `.vitepress/dist/` through the global deploy command when publication is requested.
+- Keep global Pages on gh-pages. The China publishing workflow builds production
+  `.vitepress/dist/` into `china-dist` for the existing China ECS site.
 - The China host/domain remains independent; never publish its build over global Pages.

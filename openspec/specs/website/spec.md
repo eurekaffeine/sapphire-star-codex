@@ -23,8 +23,9 @@ overlapping bezel-framed native phone screenshots in the hero. Desktop feature
 chapters drive a sticky screenshot; mobile uses scroll-snap chapters and explicit
 controls. Do not add timer-driven cycling, tracking or runtime external fonts.
 
-Source and hosting branches are separate. A source change does not itself publish
-the website. Global Pages serves gh-pages; China hosting requires an explicit origin.
+Source and hosting branches are separate. Global Pages serves gh-pages. China builds
+use the explicit production origin and publish static files on `china-dist`.
+The China ECS receiver verifies the release marker before serving the new revision.
 
 Only the China homepage footer displays the confirmed filing links, in one row:
 苏ICP备2023003413号-1 (`https://beian.miit.gov.cn/`), then 苏公网安备32059002005040号

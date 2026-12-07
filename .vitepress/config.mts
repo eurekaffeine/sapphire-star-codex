@@ -17,7 +17,7 @@ export default defineConfig({
   lang: locale.lang,
   title: '苍蓝星图鉴',
   description: locale.description,
-  srcExclude: ['README.md', 'ASSETS.md', 'AGENTS.md', 'openspec/**'],
+  srcExclude: ['README.md', 'ASSETS.md', 'AGENTS.md', 'openspec/**', 'ops/**'],
   cleanUrls: false,
   sitemap: origin ? { hostname: origin } : undefined,
   head: [
