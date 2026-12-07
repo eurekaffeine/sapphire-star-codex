@@ -30,15 +30,15 @@ Owner-authorized use is for voluntary support, with no paid features or rewards.
 
 ## Download badges
 
-Only the unchanged Simplified Chinese App Store SVG and HarmonyOS NEXT WebP
-are shipped. The NEXT wordmark is identical to the global edition’s Pocket
-Gallery China asset; `public/badges/manifest.json` pins its source and checksum.
-These store marks remain their owners' property. The domestic Android row uses
-text while a genuine listing is pending; no Google Play badge is shipped.
+The Simplified Chinese App Store SVG and HarmonyOS NEXT WebP are unchanged.
+The outlined Android badge uses the original Huawei icon from the live Pocket
+Gallery China website. `public/badges/manifest.json` records the artwork checksums.
+These store marks remain their owners' property.
 
 The Apple badge links to [苍蓝星图鉴](https://apps.apple.com/cn/app/%E8%8B%8D%E8%93%9D%E6%98%9F%E5%9B%BE%E9%89%B4/id6834761179)
 in the mainland App Store. The HarmonyOS badge links to the verified AppGallery
-product `com.eurekaffeine.monsterhunterdex`. Pocket Gallery store URLs are not reused.
+product `com.eurekaffeine.monsterhunterdex`. The Android badge links to
+[Sapphire Star Codex for Android](https://appgallery.huawei.com/app/C120046431).
 
 ## Chinese native screenshots
 

@@ -103,6 +103,8 @@ body { font-family: var(--vp-font-family-base); }
 a.ssc-store-badge:hover { transform: translateY(-2px); }
 .ssc-store-badge.pending { cursor: default; }
 .ssc-harmony-badge { display: flex; align-items: center; padding: 10px 12px; border-radius: 8px; background: #fff; }
+.ssc-appgallery-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--ssc-line); border-radius: 8px; font-size: 18px; font-weight: 600; }
+.ssc-appgallery-badge img { width: 32px; height: 32px; }
 .ssc-store-pending { display: flex; flex-direction: column; justify-content: center; min-height: 76px; color: var(--ssc-muted); font-size: 14px; line-height: 1.6; }
 .ssc-store-pending strong { font-weight: 500; }
 

@@ -8,7 +8,7 @@
 您可以通过[支持我们](../support/)页面，使用支付宝或微信支付自愿赞助后续开发与资料维护。赞助不影响任何功能的使用。
 
 ## 反馈与协作
-鸿蒙版已在[华为应用市场](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare)上架。iOS 版已在 [App Store](https://apps.apple.com/cn/app/%E8%8B%8D%E8%93%9D%E6%98%9F%E5%9B%BE%E9%89%B4/id6834761179) 上架。Android 国内版尚未上架。
+鸿蒙版已在[华为应用市场](https://appgallery.huawei.com/app/detail?id=com.eurekaffeine.monsterhunterdex&channelId=SHARE&source=appshare)上架。iOS 版已在 [App Store](https://apps.apple.com/cn/app/%E8%8B%8D%E8%93%9D%E6%98%9F%E5%9B%BE%E9%89%B4/id6834761179) 上架。Android 国内版已在[华为应用市场](https://appgallery.huawei.com/app/C120046431)上架。
 
 欢迎协助核对游戏资料、完善翻译，或向其他玩家分享本网站。
 
