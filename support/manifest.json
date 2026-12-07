@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "provider": "alipay",
+      "file": "qr_alipay.jpg",
+      "width": 1200,
+      "height": 1800,
+      "bytes": 243613,
+      "sha256": "b3260b777a0c9cd213bb2e77d33b6fdab989dad5c24636e0d9755c73b5815b2a",
+      "source": "https://github.com/eurekaffeine/pocket-gallery/blob/1d8d4b551b424d170d403c6bd03b4b23075014a8/docs/.vuepress/public/qr_alipay.jpg",
+      "sourceGitBlob": "bc73b73480bd077ccd3b64c47942bbc86308ed1c"
+    },
+    {
+      "provider": "wechat",
+      "file": "qr_wechat.jpg",
+      "width": 828,
+      "height": 1124,
+      "bytes": 111636,
+      "sha256": "8113a1793027e12880a34f06a76a1cfcb72a623dac79732d51d02c09b9b53180",
+      "source": "https://github.com/eurekaffeine/pocket-gallery/blob/1d8d4b551b424d170d403c6bd03b4b23075014a8/docs/.vuepress/public/qr_wechat.jpg",
+      "sourceGitBlob": "2b9ffb1ecc00b6f75c1ddfd6d799464b53365a6e"
+    }
+  ],
+  "sourceBranch": "china-version"
+}
