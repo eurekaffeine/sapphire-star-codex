@@ -44,7 +44,8 @@ absent from this regional branch.
 
 The global website remains at <https://eurekaffeine.github.io/sapphire-star-codex/>.
 `.github/workflows/website.yml` validates this branch and produces a
-`website-china-preview` artifact; it does not deploy either website.
+`website-china-preview` artifact. The [China ECS publishing workflow](ops/CHINA-ECS.md)
+builds the production site into `china-dist` for the ECS receiver.
 
 ## Content and assets
 
